@@ -1,8 +1,8 @@
 <div align="center">
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="docs/assets/dsh-power-loss-split-hero-en-dark.webp">
-  <img src="docs/assets/dsh-power-loss-split-hero-en-light.webp" width="100%" alt="dsh-power-loss-split, capa: a coluna esquerda traz a etiqueta PLUGIN, o título, as duas linhas de valor e a nota de execução local; o painel direito usa o exemplo do quickstart como duas réguas — PL-001 compara a energia de perdas declarada de 5 500 kWh com os 6 000 kWh derivados (diferença 500 kWh, tolerância 0), PL-002 compara os 5% declarados com os 4,5833% calculados (diferença 0,4167 pontos, tolerância ±0,01) — com dois achados warn e três verificações ignoradas, cada uma com o seu motivo">
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/PerryLink/dsh-power-loss-split/main/docs/assets/dsh-power-loss-split-hero-en-dark.webp">
+  <img src="https://raw.githubusercontent.com/PerryLink/dsh-power-loss-split/main/docs/assets/dsh-power-loss-split-hero-en-light.webp" width="100%" alt="dsh-power-loss-split, capa: a coluna esquerda traz a etiqueta PLUGIN, o título, as duas linhas de valor e a nota de execução local; o painel direito usa o exemplo do quickstart como duas réguas — PL-001 compara a energia de perdas declarada de 5 500 kWh com os 6 000 kWh derivados (diferença 500 kWh, tolerância 0), PL-002 compara os 5% declarados com os 4,5833% calculados (diferença 0,4167 pontos, tolerância ±0,01) — com dois achados warn e três verificações ignoradas, cada uma com o seu motivo">
 </picture>
 
 # dsh-power-loss-split
@@ -51,11 +51,11 @@ material (JSON / YAML)──power_loss_split──▶ rules/power-loss-split.yam
 A ferramenta é `power_loss_split`; o material vem de um caminho `file` ou do texto em linha `material`. Todo o cálculo ocorre no host — sem rede, sem chamada ao modelo.
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="docs/assets/dsh-power-loss-split-flow-v5-dark.svg">
-  <img src="docs/assets/dsh-power-loss-split-flow-v5-light.svg" width="100%" alt="Diagrama de estrutura do dsh-power-loss-split: o material de um período de medição (supplied / sold / loss / lossRate / meters) passa por parseMaterial() para um mesmo barramento e entra em cinco interruptores de regra em paralelo — PL-001 balanço de energia, PL-002 taxa de perdas, PL-003 faixa configurada, PL-004 soma dos medidores, PL-005 desequilíbrio entre fases. Cada interruptor leva a sua regra a um de dois canais conforme a fórmula e a tolerância: uma diferença vai para issues[] com found / expected / fix / basis e severidade warn; uma verificação que não pôde executar, ou que executou sem diferença, vai para skipped[] com o id da regra e o motivo (execuções limpas também são listadas). Os dois canais terminam numa só visão: summary, issueCount, skippedCount, markdown e reportJson; este exemplo dá 2 warn e 3 skipped">
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/PerryLink/dsh-power-loss-split/main/docs/assets/dsh-power-loss-split-flow-v5-dark.svg">
+  <img src="https://raw.githubusercontent.com/PerryLink/dsh-power-loss-split/main/docs/assets/dsh-power-loss-split-flow-v5-light.svg" width="100%" alt="Diagrama de estrutura do dsh-power-loss-split: o material de um período de medição (supplied / sold / loss / lossRate / meters) passa por parseMaterial() para um mesmo barramento e entra em cinco interruptores de regra em paralelo — PL-001 balanço de energia, PL-002 taxa de perdas, PL-003 faixa configurada, PL-004 soma dos medidores, PL-005 desequilíbrio entre fases. Cada interruptor leva a sua regra a um de dois canais conforme a fórmula e a tolerância: uma diferença vai para issues[] com found / expected / fix / basis e severidade warn; uma verificação que não pôde executar, ou que executou sem diferença, vai para skipped[] com o id da regra e o motivo (execuções limpas também são listadas). Os dois canais terminam numa só visão: summary, issueCount, skippedCount, markdown e reportJson; este exemplo dá 2 warn e 3 skipped">
 </picture>
 
-![dsh-power-loss-split: execução real de terminal](docs/assets/dsh-power-loss-split-demo.gif)
+![dsh-power-loss-split: execução real de terminal](https://raw.githubusercontent.com/PerryLink/dsh-power-loss-split/main/docs/assets/dsh-power-loss-split-demo.gif)
 
 *Repetição animada de uma execução real registrada neste repositório.*
 
