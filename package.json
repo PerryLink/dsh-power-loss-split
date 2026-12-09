@@ -26,10 +26,9 @@
     "rules",
     "CHANGELOG.md",
     "SECURITY.md",
-    "docs/assets/*",
+    "docs/assets/quickstart.png",
     "samples",
     "TROUBLESHOOTING.md",
-    "screenshots.json",
     "capability.json"
   ],
   "scripts": {
