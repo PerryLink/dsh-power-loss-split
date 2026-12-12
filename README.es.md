@@ -11,7 +11,7 @@
 
 Un verificador DSH para equipos de pérdidas de línea: lee la energía suministrada, la energía vendida, la energía de pérdidas declarada y su tasa, más la lista de puntos de medida cuando el material la trae, y aplica comprobaciones aritméticas y de intervalo. Cada hallazgo lleva sus números y su tolerancia; toda comprobación que no puede ejecutarse queda en `skipped` con su motivo.
 
-Última verificación: DeepSeek Harness `dsh-v0.2.3-alpha.4` (2026-12-05).
+Última verificación: DeepSeek Harness `dsh-v0.3.0-alpha.1` (2026-12-12).
 
 [Instalación](#instalación-en-tres-pasos) · [Configuración](#configuración) · [FAQ](#faq) · [简体中文](README.md) · [English](README.en.md) · [Español](README.es.md) · [Português](README.pt.md) · [हिन्दी](README.hi.md)
 

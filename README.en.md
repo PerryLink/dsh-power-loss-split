@@ -7,13 +7,13 @@
 
 # dsh-power-loss-split
 
-Current version `0.3.3`.
+Current version `0.3.4`.
 
 **One metering period of line-loss figures, checked in one pass: which row does not close, by how much, and what to fix.**
 
 A DSH checker for utility line-loss teams: it reads the supplied energy, sold energy, declared line-loss energy and rate, plus the metering-point list when present, then runs arithmetic and interval checks. Every finding carries its numbers and tolerance; every check that cannot run lands in `skipped` with a reason.
 
-Last verified on DeepSeek Harness `dsh-v0.2.3-alpha.4` (2026-12-05).
+Last verified on DeepSeek Harness `dsh-v0.3.0-alpha.1` (2026-12-12).
 
 [Install](#three-step-setup) · [Configuration](#configuration) · [FAQ](#faq) · [简体中文](README.md) · [English](README.en.md) · [Español](README.es.md) · [Português](README.pt.md) · [हिन्दी](README.hi.md)
 
