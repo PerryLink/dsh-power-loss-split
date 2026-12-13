@@ -47,8 +47,8 @@ pnpm run typecheck && pnpm test && pnpm run build && pnpm run verify:self-contai
 
 ## Docs
 
-Five-language READMEs (`README.md`, `README.en.md`, `README.es.md`, `README.pt.md`,
-`README.hi.md`). The Chinese `README.md` is the source of truth; `check:readmes` holds the other
+Five-language READMEs (`README.md`, `README-en.md`, `README-es.md`, `README-pt.md`,
+`README-hi.md`). The Chinese `README.md` is the source of truth; `check:readmes` holds the other
 four to the same `## ` section count, the install command and the same configuration keys.
 
 ## Publishing
