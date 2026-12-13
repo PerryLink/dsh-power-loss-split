@@ -7,7 +7,7 @@
 
 # dsh-power-loss-split
 
-Current version `0.3.6`.
+Current version `0.3.7`.
 
 **One metering period of line-loss figures, checked in one pass: which row does not close, by how much, and what to fix.**
 
@@ -57,9 +57,9 @@ The tool is `power_loss_split`; material comes from a `file` path or inline `mat
   <img src="https://raw.githubusercontent.com/PerryLink/dsh-power-loss-split/main/docs/assets/dsh-power-loss-split-flow-v5-light.svg" width="100%" alt="dsh-power-loss-split structure diagram: one metering period's material (supplied / sold / loss / lossRate / meters) goes through parseMaterial() onto one bus and into five parallel rule switches — PL-001 energy balance, PL-002 loss rate, PL-003 configured band, PL-004 meter sum, PL-005 phase unbalance. Each switch routes its rule to one of two rails by its formula and tolerance: a difference goes to issues[] with found / expected / fix / basis at warn severity; a check that could not run, or ran with no gap, goes to skipped[] with rule id and reason (clean runs are listed there too). Both rails end in one view: summary, issueCount, skippedCount, markdown, reportJson; this sample yields 2 warn and 3 skipped">
 </picture>
 
-![dsh-power-loss-split: real terminal run](https://raw.githubusercontent.com/PerryLink/dsh-power-loss-split/main/docs/assets/dsh-power-loss-split-demo.gif)
+![dsh-power-loss-split: illustrative terminal-output render](https://raw.githubusercontent.com/PerryLink/dsh-power-loss-split/main/docs/assets/dsh-power-loss-split-demo.gif)
 
-*Animated replay of a real run recorded in this repository.*
+*Illustrative mockup: animated frames rendered from the real command output in this repository (not a screenshot).*
 
 ## Three-step setup
 

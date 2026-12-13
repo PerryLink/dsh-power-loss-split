@@ -55,9 +55,9 @@ A ferramenta é `power_loss_split`; o material vem de um caminho `file` ou do te
   <img src="https://raw.githubusercontent.com/PerryLink/dsh-power-loss-split/main/docs/assets/dsh-power-loss-split-flow-v5-light.svg" width="100%" alt="Diagrama de estrutura do dsh-power-loss-split: o material de um período de medição (supplied / sold / loss / lossRate / meters) passa por parseMaterial() para um mesmo barramento e entra em cinco interruptores de regra em paralelo — PL-001 balanço de energia, PL-002 taxa de perdas, PL-003 faixa configurada, PL-004 soma dos medidores, PL-005 desequilíbrio entre fases. Cada interruptor leva a sua regra a um de dois canais conforme a fórmula e a tolerância: uma diferença vai para issues[] com found / expected / fix / basis e severidade warn; uma verificação que não pôde executar, ou que executou sem diferença, vai para skipped[] com o id da regra e o motivo (execuções limpas também são listadas). Os dois canais terminam numa só visão: summary, issueCount, skippedCount, markdown e reportJson; este exemplo dá 2 warn e 3 skipped">
 </picture>
 
-![dsh-power-loss-split: execução real de terminal](https://raw.githubusercontent.com/PerryLink/dsh-power-loss-split/main/docs/assets/dsh-power-loss-split-demo.gif)
+![dsh-power-loss-split: mockup ilustrativo (saída real renderizada) de terminal](https://raw.githubusercontent.com/PerryLink/dsh-power-loss-split/main/docs/assets/dsh-power-loss-split-demo.gif)
 
-*Repetição animada de uma execução real registrada neste repositório.*
+*Mockup ilustrativo: quadros animados renderizados a partir da saída real do comando neste repositório (não é uma captura de tela).*
 
 ## Instalação em três passos
 
@@ -125,7 +125,7 @@ Os dados das regras ficam separados do código: substituir `rules/power-loss-spl
 
 ## Uma saída real
 
-A saída abaixo vem de uma execução real deste plugin sobre o seu fixture `PL-002`, não é uma simulação. O pacote de regras não inventa citações, por isso cada achado nomeia a cláusula aplicada e avisa que o seu texto não foi obtido desta vez.
+A saída abaixo vem de uma mockup ilustrativo (saída real renderizada) deste plugin sobre o seu fixture `PL-002`, não é uma simulação. O pacote de regras não inventa citações, por isso cada achado nomeia a cláusula aplicada e avisa que o seu texto não foi obtido desta vez.
 
 **Ferramenta** `power_loss_split`
 
