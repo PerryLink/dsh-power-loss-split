@@ -62,7 +62,7 @@ The tool is `power_loss_split`; material comes from a `file` path or inline `mat
 
 ## Three-step setup
 
-1. **Install** (pick one channel; npm has `0.3.1`):
+1. **Install** (pick one channel; npm release lag: registry latest=0.3.2 (as of 2026-12-14); local version 0.3.8 is published as a GitHub Release, npm channel follow-up pending):
 
    ```sh
    # git channel (latest main)

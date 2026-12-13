@@ -62,7 +62,7 @@ La herramienta es `power_loss_split`; el material se lee de una ruta `file` o de
 
 ## Instalación en tres pasos
 
-1. **Instalar** (elija un canal; npm tiene `0.3.1`):
+1. **Instalar** (elija un canal; retraso de publicación en npm: latest del registry=0.3.2 (a 2026-12-14); la versión local 0.3.8 está publicada como GitHub Release, pendiente de la recuperación del canal npm):
 
    ```sh
    # canal git (última main)
