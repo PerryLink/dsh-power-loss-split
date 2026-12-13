@@ -16,5 +16,45 @@
     "gifSeconds": 4
   },
   "illustrative": true,
-  "illustrativeNote": "Images are illustrative mockups rendered from real command output, not screenshots."
+  "illustrativeNote": "Images under docs/assets labelled illustrative are mockups rendered from real command output. The hero image is now a REAL tool-result-card screenshot captured by the toolview pipeline (00-live/fleet-2026-12-13/assets/toolview-capture/README.md): a fixture session built from the tool's real output, rendered by the live DSH v0.3.0-rc.1 Web UI and captured with Playwright.",
+  "realCaptures": [
+    {
+      "path": "docs/assets/dsh-power-loss-split-tool-card-2026-12-13.png",
+      "kind": "tool-result-card",
+      "real": true,
+      "illustrative": false,
+      "dsh_version": "dsh-v0.3.0-rc.1",
+      "captured_at": "2026-12-13T13:25:13.116Z",
+      "viewport": "1440x900",
+      "browser": "Chromium headless 149.0.7827.55 via Playwright 1.61.1 (--no-sandbox)",
+      "session_id": "toolview-power-loss-split-20261213",
+      "session_fixture": "00-live/fleet-2026-12-13/assets/toolview-capture/fixtures-p/toolview-power-loss-split-20261213/session.v4.jsonl",
+      "tool": "power_loss_split",
+      "spec_fixture": "00-live/fleet-2026-12-13/assets/toolview-capture/fixtures-p/spec-dsh-power-loss-split.json",
+      "session_builder": "make-session.mjs (validate via shipped v4 reader restoreReleasedV4Artifact, then write session.v4.jsonl under an isolated DSH_HOME)",
+      "generation_command": "DSH_HOME=<isolated> dsh web --no-open --port <p>  # then node fixtures-p/scripts/capture-real-v4.mjs <token-url-file> toolview-power-loss-split-20261213 power_loss_split docs/assets/dsh-power-loss-split-tool-card-2026-12-13.png capture-facts.json",
+      "pipeline_doc": "00-live/fleet-2026-12-13/assets/toolview-capture/README.md",
+      "selectors": {
+        "tool_card": "[data-tool=\"power_loss_split\"]",
+        "card_state_ok": "[data-tool=\"power_loss_split\"][data-state=\"ok\"]",
+        "expand_turn_process": "button[data-turn-process]",
+        "expand_tool_group": "button[data-process-activity]",
+        "expand_card": "[data-tool=\"power_loss_split\"] [data-disclosure-row]"
+      },
+      "assertions": [
+        "the fixture session declares exactly 1 tool call; the capture targets its single [data-tool=\"power_loss_split\"] card",
+        "card data-state == \"ok\"; the turn activity group \"tools\" (\"已调用工具\") is expanded",
+        "card innerText contains \"power_loss_split\" and the sample material (10kV 某某线, supplied 120000, sold 114000, loss 5500, lossRate 5)",
+        "output section is the tool's real render() text, starting with \"# dsh-power-loss-split 检查结果\"",
+        "output contains \"统计：错误 0 · 提示 2 · 参考 0\", \"规则执行：2/5 · 跳过 3\", \"## 差异明细\", \"### warn（2 条）\"",
+        "output contains \"`PL-001` … 相差 500 kWh\" and \"`PL-002` … 相差 0.4167 个百分点\", plus the 未执行的检查 section naming PL-003/PL-004/PL-005",
+        "zero page errors; viewport 1440x900; PNG ≤ 400 KB"
+      ],
+      "image_sha256": "ae606a780dd539333c4773b0fb52a9c633104f669d7956ebc494bfa1fea21ad0",
+      "image_bytes": 103953,
+      "alt": "dsh-power-loss-split real tool-result card: the power_loss_split call expanded in the DeepSeek Harness Web UI, showing its input arguments and the tool's real output",
+      "caption": "Real screenshot: the DSH v0.3.0-rc.1 Web UI rendering the power_loss_split tool result from a fixture session built with the plugin's real output on samples/quickstart/input/PL-001-unsafe.json (0 errors, 2 warnings: PL-001 loss energy off by 500 kWh and PL-002 loss rate off by 0.4167 pp; 3 of 5 rules skipped with reasons). Not a mockup."
+    }
+  ],
+  "heroRealCapture": "docs/assets/dsh-power-loss-split-tool-card-2026-12-13.png"
 }

@@ -2,6 +2,12 @@
 
 ## [Unreleased]
 
+## [0.3.8] - 2026-12-13
+
+### Changed
+
+- Docs: the five-language README hero is now a **real tool-result-card screenshot** instead of an illustrative banner — `docs/assets/dsh-power-loss-split-tool-card-2026-12-13.png`, captured with Playwright from the live DeepSeek Harness `dsh-v0.3.0-rc.1` Web UI rendering a fixture session whose tool result is this plugin's genuine `power_loss_split` output on `samples/quickstart/input/PL-001-unsafe.json` (0 errors, 2 warnings: PL-001 loss energy off by 500 kWh, PL-002 loss rate off by 0.4167 pp; 3 of 5 rules skipped with reasons). `capture.json` and `screenshots.json` record the capture as `real: true` together with the session fixture, generation command, selectors, assertions and sha256. README version lines synced to 0.3.8 (the Spanish / Portuguese / Hindi READMEs gain their missing current-version line). `package.json#files` lists the new png explicitly. Generated banner/flow/demo images stay in docs/assets. No code/API change.
+
 ## [0.3.7] - 2026-12-13
 
 ### Changed

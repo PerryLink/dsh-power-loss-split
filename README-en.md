@@ -1,13 +1,12 @@
 <div align="center">
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/PerryLink/dsh-power-loss-split/main/docs/assets/dsh-power-loss-split-hero-en-dark.webp">
-  <img src="https://raw.githubusercontent.com/PerryLink/dsh-power-loss-split/main/docs/assets/dsh-power-loss-split-hero-en-light.webp" width="100%" alt="dsh-power-loss-split hero: the left column carries the PLUGIN tag, title, two value lines and the local-only note; the right panel uses the quickstart sample as two rulers — PL-001 puts the declared loss energy of 5 500 kWh against the derived 6 000 kWh (gap 500 kWh, tolerance 0), PL-002 puts the declared 5% against the computed 4.5833% (gap 0.4167 points, tolerance ±0.01) — with two warn findings and three skipped checks, each with its reason">
-</picture>
+<img src="https://raw.githubusercontent.com/PerryLink/dsh-power-loss-split/main/docs/assets/dsh-power-loss-split-tool-card-2026-12-13.png" width="100%" alt="dsh-power-loss-split real tool-result card: the power_loss_split call expanded in the DeepSeek Harness Web UI, showing its input arguments and the tool's real output">
+
+<sub>Real screenshot (2026-12-13, DSH <code>dsh-v0.3.0-rc.1</code>): the Web UI rendering of the <code>power_loss_split</code> tool result — the sample material <code>samples/quickstart/input/PL-001-unsafe.json</code> as input and the tool's genuine Markdown check report as output (totals: 0 errors · 2 warnings · 0 info; PL-001 loss energy off by 500 kWh, PL-002 loss rate off by 0.4167 percentage points, both with formula and tolerance; PL-003/004/005 listed as not run with their reasons). The session is a fixture built from the real tool output and loaded by the host, not a mockup.</sub>
 
 # dsh-power-loss-split
 
-Current version `0.3.7`.
+Current version `0.3.8`.
 
 **One metering period of line-loss figures, checked in one pass: which row does not close, by how much, and what to fix.**
 
@@ -345,6 +344,8 @@ pnpm run check:readmes    # multi-language README consistency
 pnpm run check:citations
 node ../scripts/sync-shared.mjs dsh-power-loss-split   # refresh src/shared
 ```
+
+The README hero is now a **real tool-result-card screenshot**, `docs/assets/dsh-power-loss-split-tool-card-2026-12-13.png`: the tool's genuine output on the shipped `samples/quickstart` sample was turned by `make-session.mjs` into a host-validated v4 session fixture, rendered by the DSH v0.3.0-rc.1 Web UI in an isolated `DSH_HOME`, and captured with Playwright (2026-12-13; capture pipeline: [`00-live/fleet-2026-12-13/assets/toolview-capture/README.md`](https://github.com/PerryLink/deepseek-community-hub/blob/main/00-live/fleet-2026-12-13/assets/toolview-capture/README.md)). The generated older hero, flow and demo images stay in `docs/assets/` for external links.
 
 The last command copies the shared kit from `../_shared` into `src/shared/`; re-run it after every shared change. README images are generated programmatically by [`scripts/gen-readme-assets.py`](scripts/gen-readme-assets.py) (Pillow builds the hero in zh/en × light/dark; the structure diagram is a hand-written SVG pair) and are safe to re-run: `python scripts/gen-readme-assets.py`.
 

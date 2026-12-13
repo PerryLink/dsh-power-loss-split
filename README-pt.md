@@ -1,11 +1,12 @@
 <div align="center">
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/PerryLink/dsh-power-loss-split/main/docs/assets/dsh-power-loss-split-hero-en-dark.webp">
-  <img src="https://raw.githubusercontent.com/PerryLink/dsh-power-loss-split/main/docs/assets/dsh-power-loss-split-hero-en-light.webp" width="100%" alt="dsh-power-loss-split, capa: a coluna esquerda traz a etiqueta PLUGIN, o título, as duas linhas de valor e a nota de execução local; o painel direito usa o exemplo do quickstart como duas réguas — PL-001 compara a energia de perdas declarada de 5 500 kWh com os 6 000 kWh derivados (diferença 500 kWh, tolerância 0), PL-002 compara os 5% declarados com os 4,5833% calculados (diferença 0,4167 pontos, tolerância ±0,01) — com dois achados warn e três verificações ignoradas, cada uma com o seu motivo">
-</picture>
+<img src="https://raw.githubusercontent.com/PerryLink/dsh-power-loss-split/main/docs/assets/dsh-power-loss-split-tool-card-2026-12-13.png" width="100%" alt="Cartão real do resultado de dsh-power-loss-split: a chamada power_loss_split expandida na interface web do DeepSeek Harness, com os argumentos de entrada e a saída real">
+
+<sub>Captura real (2026-12-13, DSH <code>dsh-v0.3.0-rc.1</code>): renderização da interface web do resultado de <code>power_loss_split</code> — o material de amostra <code>samples/quickstart/input/PL-001-unsafe.json</code> como entrada e o relatório Markdown real da ferramenta como saída (totais: 0 erros · 2 avisos · 0 info; PL-001 difere em 500 kWh de energia de perdas, PL-002 em 0,4167 pontos percentuais de taxa, ambos com fórmula e tolerância; PL-003/004/005 aparecem como não executadas com o motivo). A sessão é um fixture construído a partir da saída real da ferramenta e carregado pelo host, não um mockup.</sub>
 
 # dsh-power-loss-split
+
+Versão atual `0.3.8`.
 
 **Um período de medição de perdas de linha resolvido de uma vez: qual linha não fecha, quanto se desvia e o que corrigir.**
 
@@ -343,6 +344,8 @@ pnpm run check:readmes    # consistência dos README multilingues
 pnpm run check:citations
 node ../scripts/sync-shared.mjs dsh-power-loss-split   # atualizar src/shared
 ```
+
+O hero do README é agora uma **captura real do cartão de resultado da ferramenta**, `docs/assets/dsh-power-loss-split-tool-card-2026-12-13.png`: a saída real da ferramenta sobre a amostra incluída em `samples/quickstart` foi transformada por `make-session.mjs` numa sessão fixture v4 validada pelo host, renderizada pela interface web do DSH v0.3.0-rc.1 num `DSH_HOME` isolado e capturada com Playwright (2026-12-13; pipeline de captura: [`00-live/fleet-2026-12-13/assets/toolview-capture/README.md`](https://github.com/PerryLink/deepseek-community-hub/blob/main/00-live/fleet-2026-12-13/assets/toolview-capture/README.md)). Os banners hero antigos gerados, o diagrama de fluxo e as imagens de demonstração permanecem em `docs/assets/` para ligações externas.
 
 O último comando copia o kit partilhado de `../_shared` para `src/shared/`; volte a executá-lo após cada alteração partilhada. As imagens do README são geradas por [`scripts/gen-readme-assets.py`](scripts/gen-readme-assets.py) (o Pillow monta a capa em zh/en × claro/escuro; o diagrama de estrutura é um par de SVG escrito à mão) e podem ser executadas novamente: `python scripts/gen-readme-assets.py`.
 

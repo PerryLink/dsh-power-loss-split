@@ -1,11 +1,12 @@
 <div align="center">
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/PerryLink/dsh-power-loss-split/main/docs/assets/dsh-power-loss-split-hero-en-dark.webp">
-  <img src="https://raw.githubusercontent.com/PerryLink/dsh-power-loss-split/main/docs/assets/dsh-power-loss-split-hero-en-light.webp" width="100%" alt="dsh-power-loss-split चित्र: बाईं ओर PLUGIN टैग, शीर्षक, दो मूल्य-पंक्तियाँ और स्थानीय-मात्र नोट; दाईं ओर quickstart नमूना दो पैमानों के रूप में — PL-001 दर्ज हानि ऊर्जा 5 500 kWh की तुलना व्युत्पन्न 6 000 kWh से करता है (अंतर 500 kWh, सहनशीलता 0), PL-002 दर्ज 5% की तुलना परिकलित 4.5833% से करता है (अंतर 0.4167 अंक, सहनशीलता ±0.01) — नीचे दो warn निष्कर्ष और तीन skipped जाँचें, हर एक के कारण सहित">
-</picture>
+<img src="https://raw.githubusercontent.com/PerryLink/dsh-power-loss-split/main/docs/assets/dsh-power-loss-split-tool-card-2026-12-13.png" width="100%" alt="dsh-power-loss-split का वास्तविक टूल-परिणाम कार्ड: DeepSeek Harness Web UI में power_loss_split कॉल खुला हुआ, उसके इनपुट आर्ग्युमेंट और टूल का वास्तविक आउटपुट">
+
+<sub>वास्तविक स्क्रीनशॉट (2026-12-13, DSH <code>dsh-v0.3.0-rc.1</code>): <code>power_loss_split</code> टूल-परिणाम का Web UI रेंडर — इनपुट में नमूना सामग्री <code>samples/quickstart/input/PL-001-unsafe.json</code> और आउटपुट में टूल की वास्तविक Markdown जाँच रिपोर्ट (कुल: 0 त्रुटि · 2 चेतावनी · 0 सूचना; PL-001 में हानि-ऊर्जा 500 kWh से भिन्न, PL-002 में हानि-दर 0.4167 प्रतिशत-बिंदु से भिन्न, दोनों सूत्र व सह्यता के साथ; PL-003/004/005 कारण सहित "नहीं चला" में)। सत्र वास्तविक टूल-आउटपुट से बनाए fixture से लोड हुआ, कोई mockup नहीं।</sub>
 
 # dsh-power-loss-split
+
+वर्तमान संस्करण `0.3.8`।
 
 **एक मीटरिंग अवधि की लाइन-हानि के अंक, एक ही बार में साफ़: कौन-सी पंक्ति मेल नहीं खाती, कितना अंतर है और क्या सुधारना है।**
 
@@ -343,6 +344,8 @@ pnpm run check:readmes    # बहुभाषी README की संगति
 pnpm run check:citations
 node ../scripts/sync-shared.mjs dsh-power-loss-split   # src/shared ताज़ा करें
 ```
+
+README का hero अब **वास्तविक टूल-परिणाम स्क्रीनशॉट** है, `docs/assets/dsh-power-loss-split-tool-card-2026-12-13.png`: शामिल `samples/quickstart` नमूने पर टूल का वास्तविक आउटपुट `make-session.mjs` से होस्ट द्वारा सत्यापित v4 सत्र fixture बनाया गया, अलग `DSH_HOME` में DSH v0.3.0-rc.1 Web UI ने उसे रेंडर किया और Playwright से स्क्रीनशॉट लिया गया (2026-12-13; कैप्चर पाइपलाइन: [`00-live/fleet-2026-12-13/assets/toolview-capture/README.md`](https://github.com/PerryLink/deepseek-community-hub/blob/main/00-live/fleet-2026-12-13/assets/toolview-capture/README.md))। पुराने प्रोग्रामेटिक hero, फ़्लो डायग्राम और डेमो चित्र बाहरी लिंक के लिए `docs/assets/` में बने रहते हैं।
 
 अंतिम कमांड `../_shared` का साझा किट `src/shared/` में कॉपी करता है; हर साझा बदलाव के बाद इसे दोबारा चलाएँ। README की छवियाँ [`scripts/gen-readme-assets.py`](scripts/gen-readme-assets.py) से क्रमादेशित रूप से बनती हैं (hero को Pillow zh/en × हल्का/गहरा में बनाता है; संरचना-आरेख हाथ से लिखा गया SVG जोड़ा है) और दोबारा चलाई जा सकती हैं: `python scripts/gen-readme-assets.py`.
 

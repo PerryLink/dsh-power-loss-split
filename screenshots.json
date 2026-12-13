@@ -12,5 +12,36 @@
     "alt": "Animated dsh-power-loss-split terminal session",
     "caption": "Illustrative mockup: The same run, assembled line by line.",
     "illustrative": true
+  },
+  {
+    "path": "docs/assets/dsh-power-loss-split-tool-card-2026-12-13.png",
+    "kind": "tool-result-card",
+    "alt": "dsh-power-loss-split real tool-result card: the power_loss_split call expanded in the DeepSeek Harness Web UI, showing its input arguments and the tool's real output",
+    "caption": "Real screenshot: the DSH v0.3.0-rc.1 Web UI rendering the power_loss_split tool result from a fixture session built with the plugin's real output on samples/quickstart/input/PL-001-unsafe.json (0 errors, 2 warnings: PL-001 loss energy off by 500 kWh and PL-002 loss rate off by 0.4167 pp; 3 of 5 rules skipped with reasons). Not a mockup.",
+    "real": true,
+    "dsh_version": "dsh-v0.3.0-rc.1",
+    "captured_at": "2026-12-13T13:25:13.116Z",
+    "viewport": "1440x900",
+    "session_fixture": "00-live/fleet-2026-12-13/assets/toolview-capture/fixtures-p/toolview-power-loss-split-20261213/session.v4.jsonl",
+    "session_id": "toolview-power-loss-split-20261213",
+    "generation_command": "DSH_HOME=<isolated> dsh web --no-open --port <p>  # then node fixtures-p/scripts/capture-real-v4.mjs <token-url-file> toolview-power-loss-split-20261213 power_loss_split docs/assets/dsh-power-loss-split-tool-card-2026-12-13.png capture-facts.json",
+    "selectors": {
+      "tool_card": "[data-tool=\"power_loss_split\"]",
+      "card_state_ok": "[data-tool=\"power_loss_split\"][data-state=\"ok\"]",
+      "expand_turn_process": "button[data-turn-process]",
+      "expand_tool_group": "button[data-process-activity]",
+      "expand_card": "[data-tool=\"power_loss_split\"] [data-disclosure-row]"
+    },
+    "assertions": [
+      "the fixture session declares exactly 1 tool call; the capture targets its single [data-tool=\"power_loss_split\"] card",
+      "card data-state == \"ok\"; the turn activity group \"tools\" (\"已调用工具\") is expanded",
+      "card innerText contains \"power_loss_split\" and the sample material (10kV 某某线, supplied 120000, sold 114000, loss 5500, lossRate 5)",
+      "output section is the tool's real render() text, starting with \"# dsh-power-loss-split 检查结果\"",
+      "output contains \"统计：错误 0 · 提示 2 · 参考 0\", \"规则执行：2/5 · 跳过 3\", \"## 差异明细\", \"### warn（2 条）\"",
+      "output contains \"`PL-001` … 相差 500 kWh\" and \"`PL-002` … 相差 0.4167 个百分点\", plus the 未执行的检查 section naming PL-003/PL-004/PL-005",
+      "zero page errors; viewport 1440x900; PNG ≤ 400 KB"
+    ],
+    "image_sha256": "ae606a780dd539333c4773b0fb52a9c633104f669d7956ebc494bfa1fea21ad0",
+    "image_bytes": 103953
   }
 ]

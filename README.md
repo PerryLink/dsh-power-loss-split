@@ -1,13 +1,12 @@
 <div align="center">
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/PerryLink/dsh-power-loss-split/main/docs/assets/dsh-power-loss-split-hero-zh-dark.webp">
-  <img src="https://raw.githubusercontent.com/PerryLink/dsh-power-loss-split/main/docs/assets/dsh-power-loss-split-hero-zh-light.webp" width="100%" alt="dsh-power-loss-split 配图：左侧是 PLUGIN 标签、标题、两行价值句与「纯主机端」说明；右侧用 quickstart 样例并排两把尺子——PL-001 把填报的线损电量 5 500 kWh 与推算的 6 000 kWh 放在同一根轴上（差 500 kWh、容差 0），PL-002 把填报的 5% 与算出的 4.5833% 放在同一根轴上（差 0.4167 个百分点、容差 ±0.01），下方是 2 条 warn 命中与 3 条 skipped 及各自原因">
-</picture>
+<img src="https://raw.githubusercontent.com/PerryLink/dsh-power-loss-split/main/docs/assets/dsh-power-loss-split-tool-card-2026-12-13.png" width="100%" alt="dsh-power-loss-split 真实工具结果卡片：DeepSeek Harness Web UI 中 power_loss_split 工具调用展开后的输入参数与真实输出">
+
+<sub>真实截图（2026-12-13，DSH <code>dsh-v0.3.0-rc.1</code>）：Web UI 对 <code>power_loss_split</code> 工具结果的真实渲染——输入是 <code>samples/quickstart/input/PL-001-unsafe.json</code> 的样例材料，输出是工具真实返回的 Markdown 核对报告（统计：错误 0 · 提示 2 · 参考 0；PL-001 线损电量差 500 kWh、PL-002 线损率差 0.4167 个百分点，均带算式与容差；PL-003/004/005 因规则库与材料限制列入未执行并写明原因）。会话由真实工具输出构造成 fixture，再交给宿主读取与渲染，非示意图。</sub>
 
 # dsh-power-loss-split
 
-当前版本 `0.3.7`。
+当前版本 `0.3.8`。
 
 **一个抄表周期的线损数字，一次算清哪一行对不上、差多少、该改什么。**
 
@@ -339,6 +338,8 @@ pnpm run check:readmes    # 多语 README 一致性
 pnpm run check:citations
 node ../scripts/sync-shared.mjs dsh-power-loss-split   # 刷新 src/shared
 ```
+
+README 的 hero 已换成**真实工具结果截图** `docs/assets/dsh-power-loss-split-tool-card-2026-12-13.png`：工具在 `samples/quickstart` 自带样例上的真实输出经 `make-session.mjs` 构造成宿主校验通过的 v4 会话 fixture，再由隔离 `DSH_HOME` 中的 DSH v0.3.0-rc.1 Web UI 渲染并用 Playwright 截图（2026-12-13；采集管线见 [`00-live/fleet-2026-12-13/assets/toolview-capture/README.md`](https://github.com/PerryLink/deepseek-community-hub/blob/main/00-live/fleet-2026-12-13/assets/toolview-capture/README.md)）。程序生成的旧 hero、流程图与演示图保留在 `docs/assets/` 供外链使用。
 
 最后的 `sync-shared` 命令把 `../_shared` 的共享件同步进 `src/shared/`；每次改动共享件后都要重跑。配图由 [`scripts/gen-readme-assets.py`](scripts/gen-readme-assets.py) 程序化生成（hero 横幅用 Pillow，zh / en × 深浅共四张；结构图是手写 SVG，深浅双版），可重复执行：`python scripts/gen-readme-assets.py`。
 
