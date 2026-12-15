@@ -40,13 +40,15 @@ export function numberOf(value: unknown): number | undefined {
   if (typeof value === 'number') return Number.isFinite(value) ? value : undefined
   const raw = text(value)
   if (raw === undefined) return undefined
+  const hasWan = /万/.test(raw)
   const normalized = raw
     .replace(/[\uff10-\uff19]/g, (char) => String.fromCharCode(char.charCodeAt(0) - 0xfee0))
     .replace(/[,\s，]/g, '')
     .replace(/(kWh|kwh|KWH|千瓦时|kW·h|万kWh|万)/g, '')
     .replace(/%$/, '')
   if (!/^[+-]?(?:\d+\.?\d*|\.\d+)(?:[eE][+-]?\d+)?$/.test(normalized)) return undefined
-  return Number.parseFloat(normalized)
+  const parsed = Number.parseFloat(normalized)
+  return hasWan ? parsed * 10_000 : parsed
 }
 
 /** Pick the meter's name out of a row's raw values. */

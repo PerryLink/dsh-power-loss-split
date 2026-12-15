@@ -205,7 +205,8 @@ describe('number reading', () => {
     expect(numberOf('1200 kWh')).toBe(1200)
     expect(numberOf('１２３４')).toBe(1234)
     expect(numberOf('5%')).toBe(5)
-    expect(numberOf('12.5万')).toBe(12.5)
+    expect(numberOf('12.5万')).toBe(125_000)
+    expect(numberOf('12.5万kWh')).toBe(125_000)
     expect(numberOf('—')).toBeUndefined()
     expect(numberOf('')).toBeUndefined()
   })
@@ -242,6 +243,16 @@ describe('skipped reporting', () => {
     expect(entries).toHaveLength(1)
     expect(entries[0]?.reason).toContain('禁用')
     expect(entries[0]?.reason).toContain('本机构口径')
+  })
+
+  it('does not execute disabled or unselected rules', async () => {
+    const ruleset = await loadPack()
+    const input = parseMaterial(JSON.stringify({ supplied: 1000, sold: 900, loss: 50, lossRate: 5 }), 'inline')
+    const disabled = runCheck(input, ruleset, runOptions({ disabledRules: ['PL-001'] }))
+    expect(issuesOf(disabled, 'PL-001')).toHaveLength(0)
+    const selected = runCheck(input, ruleset, runOptions({ onlyRules: ['PL-003'] }))
+    expect(selected.issues.filter((issue) => issue.ruleId !== 'PL-003')).toHaveLength(0)
+    expect(issuesOf(selected, 'PL-001')).toHaveLength(0)
   })
 })
 

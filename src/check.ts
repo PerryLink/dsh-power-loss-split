@@ -223,12 +223,12 @@ function checkPhaseBalance(context: RuleContext): void {
   )
 }
 
-const CHECKERS: readonly ((context: RuleContext) => void)[] = [
-  checkBalance,
-  checkRate,
-  checkRateBand,
-  checkMeterSum,
-  checkPhaseBalance,
+const CHECKERS: readonly { id: string; run: (context: RuleContext) => void }[] = [
+  { id: 'PL-001', run: checkBalance },
+  { id: 'PL-002', run: checkRate },
+  { id: 'PL-003', run: checkRateBand },
+  { id: 'PL-004', run: checkMeterSum },
+  { id: 'PL-005', run: checkPhaseBalance },
 ]
 
 /**
@@ -257,7 +257,10 @@ export function runCheck(input: LossInput, ruleset: Ruleset, options: CheckOptio
     },
   }
 
-  for (const checker of CHECKERS) checker(context)
+  for (const checker of CHECKERS) {
+    if (disabled.has(checker.id) || (only.size > 0 && !only.has(checker.id))) continue
+    checker.run(context)
+  }
 
   const withNote = (reason: string): string => (options.skipNotes === undefined ? reason : `${reason}；${options.skipNotes}`)
   const skipped: Skipped[] = disabledAsSkipped(ruleset, [...disabled], withNote('该规则在当前配置中被禁用'))
