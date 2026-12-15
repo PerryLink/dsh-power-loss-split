@@ -6,7 +6,7 @@
 
 # dsh-power-loss-split
 
-当前版本 `0.3.8`。
+当前版本 `0.3.9`。
 
 **一个抄表周期的线损数字，一次算清哪一行对不上、差多少、该改什么。**
 
@@ -62,7 +62,7 @@ dsh plugin --profile <name> add dsh-power-loss-split
 
 ## 三步上手
 
-1. **安装**（三选一；npm 发布滞后：registry latest=0.3.2，截至 2026-12-14；本地版本 0.3.8 已发布 GitHub Release，待 npm 通道恢复后跟进）：
+1. **安装**（三选一；npm 发布滞后：registry latest=0.3.2，截至 2026-12-14；本地版本 0.3.9 已发布 GitHub Release，待 npm 通道恢复后跟进）：
 
    ```sh
    # git 通道（最新 main）

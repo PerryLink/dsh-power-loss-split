@@ -6,7 +6,7 @@
 
 # dsh-power-loss-split
 
-Versão atual `0.3.8`.
+Versão atual `0.3.9`.
 
 **Um período de medição de perdas de linha resolvido de uma vez: qual linha não fecha, quanto se desvia e o que corrigir.**
 
@@ -62,7 +62,7 @@ A ferramenta é `power_loss_split`; o material vem de um caminho `file` ou do te
 
 ## Instalação em três passos
 
-1. **Instalar** (escolha um canal; atraso de publicação no npm: latest do registry=0.3.2 (em 2026-12-14); a versão local 0.3.8 está publicada como GitHub Release, pendente da recuperação do canal npm):
+1. **Instalar** (escolha um canal; atraso de publicação no npm: latest do registry=0.3.2 (em 2026-12-14); a versão local 0.3.9 está publicada como GitHub Release, pendente da recuperação do canal npm):
 
    ```sh
    # canal git (main mais recente)

@@ -2,6 +2,8 @@
 
 ## [Unreleased]
 
+## [0.3.9] - 2026-12-15
+
 ### Fixed
 
 - Docs: the five-language README install intro no longer claims `0.3.1` was published on npm; it now states the npm release lag: registry latest=0.3.2 (as of 2026-12-14), local version 0.3.8 published as a GitHub Release, npm channel follow-up pending. No code/API change.
