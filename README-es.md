@@ -6,13 +6,13 @@
 
 # dsh-power-loss-split
 
-Versión actual `0.3.9`.
+Versión actual `0.3.10`.
 
 **Un período de medición de pérdidas de línea, resuelto de una vez: qué fila no cuadra, cuánto se desvía y qué corregir.**
 
 Un verificador DSH para equipos de pérdidas de línea: lee la energía suministrada, la energía vendida, la energía de pérdidas declarada y su tasa, más la lista de puntos de medida cuando el material la trae, y aplica comprobaciones aritméticas y de intervalo. Cada hallazgo lleva sus números y su tolerancia; toda comprobación que no puede ejecutarse queda en `skipped` con su motivo.
 
-Última verificación: DeepSeek Harness `dsh-v0.3.0-rc.1` (2026-12-12).
+Última verificación: DeepSeek Harness `dsh-v0.3.0-rc.4` (2026-12-18).
 
 [Instalación](#instalación-en-tres-pasos) · [Configuración](#configuración) · [FAQ](#faq) · [简体中文](README.md) · [English](README-en.md) · [Español](README-es.md) · [Português](README-pt.md) · [हिन्दी](README-hi.md)
 
@@ -62,7 +62,7 @@ La herramienta es `power_loss_split`; el material se lee de una ruta `file` o de
 
 ## Instalación en tres pasos
 
-1. **Instalar** (elija un canal; retraso de publicación en npm: latest del registry=0.3.2 (a 2026-12-14); la versión local 0.3.9 está publicada como GitHub Release, pendiente de la recuperación del canal npm):
+1. **Instalar** (elija un canal; retraso de publicación en npm: latest del registry=0.3.2 (a 2026-12-14); la versión local 0.3.10 está publicada como GitHub Release, pendiente de la recuperación del canal npm):
 
    ```sh
    # canal git (última main)

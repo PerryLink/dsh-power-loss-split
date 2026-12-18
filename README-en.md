@@ -6,13 +6,13 @@
 
 # dsh-power-loss-split
 
-Current version `0.3.9`.
+Current version `0.3.10`.
 
 **One metering period of line-loss figures, checked in one pass: which row does not close, by how much, and what to fix.**
 
 A DSH checker for utility line-loss teams: it reads the supplied energy, sold energy, declared line-loss energy and rate, plus the metering-point list when present, then runs arithmetic and interval checks. Every finding carries its numbers and tolerance; every check that cannot run lands in `skipped` with a reason.
 
-Last verified on DeepSeek Harness `dsh-v0.3.0-rc.1` (2026-12-12).
+Last verified on DeepSeek Harness `dsh-v0.3.0-rc.4` (2026-12-18).
 
 [Install](#three-step-setup) · [Configuration](#configuration) · [FAQ](#faq) · [简体中文](README.md) · [English](README-en.md) · [Español](README-es.md) · [Português](README-pt.md) · [हिन्दी](README-hi.md)
 
@@ -62,7 +62,7 @@ The tool is `power_loss_split`; material comes from a `file` path or inline `mat
 
 ## Three-step setup
 
-1. **Install** (pick one channel; npm release lag: registry latest=0.3.2 (as of 2026-12-14); local version 0.3.9 is published as a GitHub Release, npm channel follow-up pending):
+1. **Install** (pick one channel; npm release lag: registry latest=0.3.2 (as of 2026-12-14); local version 0.3.10 is published as a GitHub Release, npm channel follow-up pending):
 
    ```sh
    # git channel (latest main)

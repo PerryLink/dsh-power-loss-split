@@ -6,13 +6,13 @@
 
 # dsh-power-loss-split
 
-当前版本 `0.3.9`。
+当前版本 `0.3.10`。
 
 **一个抄表周期的线损数字，一次算清哪一行对不上、差多少、该改什么。**
 
 面向供电所与线损管理岗的 DSH 核查插件：读取供电量、售电量、线损电量、线损率与计量点清单，做算术与区间核对；每条命中都带算式与容差，跑不起来的检查进 `skipped` 并写明原因。
 
-最近一次核验：DeepSeek Harness `dsh-v0.3.0-rc.1`（2026-12-12）。
+最近一次核验：DeepSeek Harness `dsh-v0.3.0-rc.4`（2026-12-18）。
 
 [安装](#三步上手) · [配置](#配置) · [FAQ](#faq) · [简体中文](README.md) · [English](README-en.md) · [Español](README-es.md) · [Português](README-pt.md) · [हिन्दी](README-hi.md)
 
@@ -62,7 +62,7 @@ dsh plugin --profile <name> add dsh-power-loss-split
 
 ## 三步上手
 
-1. **安装**（三选一；npm 发布滞后：registry latest=0.3.2，截至 2026-12-14；本地版本 0.3.9 已发布 GitHub Release，待 npm 通道恢复后跟进）：
+1. **安装**（三选一；npm 发布滞后：registry latest=0.3.2，截至 2026-12-14；本地版本 0.3.10 已发布 GitHub Release，待 npm 通道恢复后跟进）：
 
    ```sh
    # git 通道（最新 main）
