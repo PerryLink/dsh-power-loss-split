@@ -1,6 +1,6 @@
 {
   "name": "dsh-power-loss-split",
-  "version": "0.3.12",
+  "version": "0.3.13",
   "description": "DeepSeek Harness 线损电量拆分与考核表离线核对插件，复核供售电量平衡、线损率计算、计量点加总与三相不平衡度",
   "type": "module",
   "main": "lib/index.mjs",
