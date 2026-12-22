@@ -1,72 +1,97 @@
-// Five-language README sync gate: every README must carry the same number of
-// `## ` sections as the Chinese source, state the published install command,
-// and contain every configuration-table key. Section headings may be
-// translated; the Chinese README.md is the source of truth.
-import { readFileSync, existsSync } from 'node:fs'
-import path from 'node:path'
-import { fileURLToPath } from 'node:url'
+import { readFileSync } from 'node:fs';
+import { join } from 'node:path';
 
-const root = path.dirname(path.dirname(fileURLToPath(import.meta.url)))
-const FILES = ['README.md', 'README-en.md', 'README-es.md', 'README-pt.md', 'README-hi.md']
-const INSTALL_COMMAND = 'dsh plugin --profile <name> add dsh-power-loss-split'
+const root = process.cwd();
+const FILES = [
+  'README.md',
+  'README-en.md',
+  'README-es.md',
+  'README-pt.md',
+  'README-hi.md',
+];
+const INSTALL_COMMAND = 'dsh plugin --profile <name> add dsh-power-loss-split';
+const CONFIG_HEADING_RE = /^##\s+(?:Configuration|配置|Configuración|Configuração|कॉन्फ़िगरेशन)\s*$/u;
+const HEADER_CELLS = new Set([
+  'Key', 'Flag', 'Option', 'Name', 'Setting', 'Field',
+  '键', '配置键', '配置项', '参数', '选项', '字段',
+  'Clave', 'Chave', 'कुंजी',
+]);
+const SEPARATOR_ROW_RE = /^\|\s*:?-{2,}:?\s*(?:\|\s*:?-{2,}:?\s*)+\|?\s*$/u;
 
-const failures = []
-const read = (file) => {
-  const filePath = path.join(root, file)
-  if (!existsSync(filePath)) {
-    failures.push(`${file} is missing`)
-    return ''
-  }
-  return readFileSync(filePath, 'utf8')
+function extractHeadings(markdown) {
+  return markdown
+    .split(/\r?\n/)
+    .filter((line) => /^##\s+/.test(line))
+    .map((line) => line.replace(/^##\s+/, '').trim());
 }
 
-const sectionCount = (text) => (text.match(/^## /gmu) ?? []).length
+function extractConfigKeys(markdown) {
+  const lines = markdown.split(/\r?\n/);
+  const start = lines.findIndex((line) => CONFIG_HEADING_RE.test(line.trim()));
+  if (start === -1) return [];
+  const end = lines.findIndex((line, idx) => idx > start && /^##\s+/.test(line.trim()));
+  const section = lines.slice(start + 1, end === -1 ? undefined : end);
 
-// Configuration-table keys: every backtick-quoted token in the first cell of
-// each row under the "## Configuration" section (until the next `## ` heading).
-const configKeysOf = (text) => {
-  const lines = text.split(/\r?\n/u)
-  const start = lines.findIndex((line) => /^##\s+(Configuration|配置)\s*$/u.test(line))
-  if (start === -1) return []
-  const end = lines.findIndex((line, index) => index > start && /^##\s+/u.test(line))
-  const section = lines.slice(start, end === -1 ? undefined : end)
-  const keys = []
-  for (const line of section) {
-    if (!line.startsWith('|')) continue
-    const cells = line.split('|').map((cell) => cell.trim())
-    const key = cells[1]
-    if (key === undefined || key === '' || key === 'Key' || key === '键' || /^-+$/u.test(key)) continue
-    const tokens = [...key.matchAll(/`([^`]+)`/gu)].map((match) => match[1])
-    if (tokens.length > 0) keys.push(...tokens)
-    else keys.push(key)
+  const tableKeys = [];
+  for (let i = 0; i < section.length; i += 1) {
+    const line = section[i].trim();
+    if (!line.startsWith('|')) continue;
+    if (SEPARATOR_ROW_RE.test(line)) continue;
+    const nextLine = section[i + 1]?.trim();
+    if (nextLine && SEPARATOR_ROW_RE.test(nextLine)) continue;
+    const cells = line.split('|').map((cell) => cell.trim()).filter(Boolean);
+    if (cells.length === 0) continue;
+    const rawKey = cells[0].replace(/`/g, '').trim();
+    if (!rawKey || HEADER_CELLS.has(rawKey) || /^[\s:-]+$/u.test(rawKey)) continue;
+    tableKeys.push(rawKey);
   }
-  return keys
+  if (tableKeys.length > 0) return [...new Set(tableKeys)];
+
+  // Fallback for prose-only Configuration sections: extract camelCase backtick keys outside code fences
+  const proseKeys = [];
+  let inFence = false;
+  for (const rawLine of section) {
+    const line = rawLine.trim();
+    if (line.startsWith('```')) {
+      inFence = !inFence;
+      continue;
+    }
+    if (inFence) continue;
+    for (const match of line.matchAll(/`([a-z][a-zA-Z0-9_]+)`/gu)) {
+      proseKeys.push(match[1]);
+    }
+  }
+  return [...new Set(proseKeys)];
 }
 
-const contents = FILES.map(read)
-const source = contents[0]
-if (source === undefined) process.exit(1)
-const expectedSections = sectionCount(source)
-const expectedKeys = configKeysOf(source)
+const baseline = readFileSync(join(root, FILES[0]), 'utf8');
+const baselineHeadings = extractHeadings(baseline);
+const baselineKeys = extractConfigKeys(baseline);
 
-for (let index = 1; index < FILES.length; index++) {
-  const file = FILES[index]
-  const text = contents[index]
-  if (text === undefined || text === '') continue
-  if (sectionCount(text) !== expectedSections) {
-    failures.push(`${file}: ${sectionCount(text)} '## ' sections, expected ${expectedSections}`)
+let failed = false;
+
+for (const file of FILES) {
+  const content = readFileSync(join(root, file), 'utf8');
+  const headings = extractHeadings(content);
+
+  if (headings.length !== baselineHeadings.length) {
+    console.error(`[FAIL] ${file}: expected ${baselineHeadings.length} h2 sections, got ${headings.length}`);
+    failed = true;
   }
-  if (!text.includes(INSTALL_COMMAND)) {
-    failures.push(`${file}: missing the install command`)
+  if (!content.includes(INSTALL_COMMAND)) {
+    console.error(`[FAIL] ${file}: missing install command "${INSTALL_COMMAND}"`);
+    failed = true;
   }
-  for (const key of expectedKeys) {
-    if (!text.includes(`\`${key}\``)) failures.push(`${file}: missing the config key \`${key}\``)
+  for (const key of baselineKeys) {
+    if (!content.includes(`\`${key}\``)) {
+      console.error(`[FAIL] ${file}: missing config key \`${key}\``);
+      failed = true;
+    }
   }
 }
 
-if (failures.length > 0) {
-  console.error('readme-sync failed:')
-  for (const failure of failures) console.error(`  - ${failure}`)
-  process.exit(1)
+if (failed) {
+  process.exit(1);
 }
-console.log(`readme-sync: all ${FILES.length} READMEs share ${expectedSections} sections, the install command, and ${expectedKeys.length} config keys`)
+
+console.log(`README sync OK across ${FILES.length} files (${baselineHeadings.length} sections, ${baselineKeys.length} config keys).`);

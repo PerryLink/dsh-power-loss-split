@@ -1,7 +1,7 @@
 {
   "name": "dsh-power-loss-split",
   "version": "0.3.12",
-  "description": "线损电量拆分与考核表核对（依据公开的线损计算口径，仅提示差异，不作出定性结论）",
+  "description": "DeepSeek Harness 线损电量拆分与考核表离线核对插件，复核供售电量平衡、线损率计算、计量点加总与三相不平衡度",
   "type": "module",
   "main": "lib/index.mjs",
   "types": "lib/index.d.mts",
@@ -26,6 +26,7 @@
     "rules",
     "CHANGELOG.md",
     "SECURITY.md",
+    "docs/*.md",
     "docs/assets/quickstart.png",
     "docs/assets/dsh-power-loss-split-tool-card-2026-12-13.png",
     "samples",
@@ -64,12 +65,12 @@
   },
   "keywords": [
     "deepseek-harness",
-    "dsh",
     "dsh-plugin",
     "cordis",
-    "power",
-    "loss",
-    "split"
+    "power-grid",
+    "line-loss",
+    "metering",
+    "offline"
   ],
   "author": {
     "name": "PerryLink"
