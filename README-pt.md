@@ -72,7 +72,7 @@ A ferramenta `power_loss_split` aceita `file` ou `material`, além de `rulesFile
 
 ## Compatibilidade
 
-- DeepSeek Harness (DSH): `>=0.3.0-rc.4 <0.4.0-0`
+- DeepSeek Harness (DSH): `>=0.4.0-alpha.1 <0.5.0-0`
 - Node.js: `>=24.9.0 <25`
 - Gerenciador de pacotes: `pnpm@11.7.0`
 
