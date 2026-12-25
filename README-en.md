@@ -5,7 +5,7 @@
 [中文](README.md)
 
 <!-- automd:compat -->
-DeepSeek Harness `>=0.3.0-rc.4 <0.4.0-0` · Node `>=24.9.0 <25` · Offline local read-only plugin
+DeepSeek Harness `>=0.3.0-rc.4 <0.5.0-0` · Node `>=24.9.0 <25` · Offline local read-only plugin
 <!-- automd:compat -->
 
 <!-- automd:npm-downloads -->
@@ -83,7 +83,7 @@ All configuration options, default tolerances, and custom YAML examples are deta
 
 ## Compatibility
 
-- **DeepSeek Harness**: `>=0.3.0-rc.4 <0.4.0-0`
+- **DeepSeek Harness**: `>=0.3.0-rc.4 <0.5.0-0`
 - **Node.js**: `>=24.9.0 <25`
 - **Package Manager**: `pnpm@11.7.0`
 - **Platforms**: Windows, macOS, Linux (pure ESM, zero runtime dependencies)
