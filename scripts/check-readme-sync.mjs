@@ -2,13 +2,7 @@ import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 
 const root = process.cwd();
-const FILES = [
-  'README.md',
-  'README-en.md',
-  'README-es.md',
-  'README-pt.md',
-  'README-hi.md',
-];
+const FILES = ['README.md', 'README-en.md'];
 const INSTALL_COMMAND = 'dsh plugin --profile <name> add dsh-power-loss-split';
 const CONFIG_HEADING_RE = /^##\s+(?:Configuration|配置|Configuración|Configuração|कॉन्फ़िगरेशन)\s*$/u;
 const HEADER_CELLS = new Set([

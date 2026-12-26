@@ -28,6 +28,13 @@ DeepSeek Harness `>=0.4.0-alpha.1 <0.5.0-0` · Node `>=24.9.0 <25` · 纯离线�
 dsh plugin --profile <name> add dsh-power-loss-split
 ```
 
+### 装完后第一句试试
+
+> 用自带样例跑一次这项检查，告诉我发现了几条问题、分别是什么级别。
+
+*(自带样例路径：`samples/quickstart/input/PL-001-unsafe.json`，零准备直接可测)*
+
+
 2. 使用自带样例（`samples/quickstart/input/PL-001-unsafe.json`）在对话中试跑，或在仓库根目录执行本地脚本：
 
 ```bash
