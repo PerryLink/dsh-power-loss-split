@@ -1,6 +1,5 @@
 import { readFile } from 'node:fs/promises'
-import { existsSync } from 'node:fs'
-import { dirname, isAbsolute, resolve } from 'node:path'
+import { dirname, resolve } from 'node:path'
 import type { Context } from '@deepseek-ai/cordis'
 import { defineTool } from '@deepseek-ai/dsh-tools'
 import { Config } from './config.ts'
@@ -9,6 +8,8 @@ import { runCheck } from './check.ts'
 import { MaterialError, parseMaterial } from './parse.ts'
 import { buildView } from './view.ts'
 import { loadRulesetFile } from './shared/memo.ts'
+import { isFiberLive, withScopedSignal } from '@perrylink/dsh-core/runtime/lifecycle'
+import { resolvePackageFile as resolvePackageFileFrom } from '@perrylink/dsh-core/runtime/fs-compat'
 
 export const name = 'dsh-power-loss-split'
 export const inject = ['tools']
@@ -29,26 +30,7 @@ export const TOOL_NAME = 'power_loss_split'
  * @throws Error naming every location tried, when the file is absent.
  */
 export function resolvePackageFile(relative: string): string {
-  if (isAbsolute(relative)) {
-    if (existsSync(relative)) return relative
-    throw new Error(`规则库文件不存在：${relative}`)
-  }
-  const tried: string[] = []
-  let current = import.meta.dirname ?? process.cwd()
-  for (;;) {
-    const candidate = resolve(current, relative)
-    tried.push(candidate)
-    if (existsSync(candidate)) return candidate
-    const parent = dirname(current)
-    if (parent === current) break
-    current = parent
-  }
-  const fromCwd = resolve(process.cwd(), relative)
-  if (!tried.includes(fromCwd)) {
-    tried.push(fromCwd)
-    if (existsSync(fromCwd)) return fromCwd
-  }
-  throw new Error(`规则库文件未找到：${relative}；已尝试 ${tried.length} 个位置，最近一处为 ${tried[0] ?? ''}`)
+  return resolvePackageFileFrom(import.meta.dirname, relative)
 }
 
 /** Read material from a file path or use the inline text as-is. */
@@ -74,9 +56,8 @@ async function readMaterial(file: string | undefined, material: string | undefin
  * @param config - validated configuration.
  */
 export function apply(ctx: Context, config: ConfigShape): () => void {
-  const fiber = (ctx as { fiber?: { isDisposed?: boolean; signal?: AbortSignal } }).fiber
-  const fiberSignal = fiber?.signal
-  if (fiber?.isDisposed || fiberSignal?.aborted) return () => {}
+  if (!isFiberLive(ctx)) return () => {}
+  const fiberSignal = (ctx as { fiber?: { signal?: AbortSignal } }).fiber?.signal
   return ctx.tools.register(
     defineTool({
       name: TOOL_NAME,
@@ -133,19 +114,7 @@ export function apply(ctx: Context, config: ConfigShape): () => void {
       timeoutMs: config.timeoutMs,
       isConcurrencySafe: () => true,
       async execute(args, exec) {
-        const scoped = fiberSignal ? new AbortController() : undefined
-        const onFiberAbort = scoped ? () => scoped.abort(fiberSignal?.reason) : undefined
-        const onExecAbort = scoped ? () => scoped.abort(exec.signal.reason) : undefined
-        if (scoped && fiberSignal && onFiberAbort && onExecAbort) {
-          if (fiberSignal.aborted) scoped.abort(fiberSignal.reason)
-          else if (exec.signal.aborted) scoped.abort(exec.signal.reason)
-          else {
-            fiberSignal.addEventListener('abort', onFiberAbort, { once: true })
-            exec.signal.addEventListener('abort', onExecAbort, { once: true })
-          }
-        }
-        const signal = scoped ? scoped.signal : exec.signal
-        try {
+        return withScopedSignal(fiberSignal, exec.signal, async (signal) => {
           const relative = args.rulesFile !== undefined && args.rulesFile.trim() !== '' ? args.rulesFile : config.rulesFile
           const [material, ruleset] = await Promise.all([
             readMaterial(args.file, args.material, signal),
@@ -162,10 +131,7 @@ export function apply(ctx: Context, config: ConfigShape): () => void {
             skipNotes: config.skipNotes === '' ? undefined : config.skipNotes,
           })
           return buildView(report)
-        } finally {
-          if (onFiberAbort) fiberSignal?.removeEventListener('abort', onFiberAbort)
-          if (onExecAbort) exec.signal.removeEventListener('abort', onExecAbort)
-        }
+        })
       },
     }),
   )
