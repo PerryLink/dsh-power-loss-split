@@ -1,6 +1,7 @@
 {
   "meta": {
     "title": "Line-loss split check",
-    "description": "One metering period of line-loss figures, checked in one pass: which row does not close, by how much, and what to fix."
+    "description": "One metering period of line-loss figures, checked in one pass: which row does not close, by how much, and what to fix.",
+    "detail": "docs/MARKET-en.md"
   }
 }
